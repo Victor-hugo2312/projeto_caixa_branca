@@ -1,0 +1,21 @@
+Erro ao ler estoque.csv: estoque.csv (O sistema não pode encontrar o arquivo especificado)
+[PASSOU] CT-01 (IOException leitura)
+[PASSOU] CT-02 (CSV vazio)
+[PASSOU] CT-03 (1a linha)
+[PASSOU] CT-04 (2a linha)
+[PASSOU] CT-05 (saldo insuficiente)
+[PASSOU] CT-06 (saída válida)
+[PASSOU] CT-06 (Última movimentação)
+Erro ao gravar saída em movimentacoes.txt: movimentacoes.txt (Acesso negado)
+[PASSOU] CT-07 (IOException escrita)
+[PASSOU] CT-07 (estado preservado)
+[PASSOU] CT-08a (consulta código null)
+[PASSOU] CT-08b (consulta código vazio)
+[PASSOU] CT-08c (saída código null)
+[PASSOU] CT-09a (saída quantidade 0)
+[PASSOU] CT-09b (saída quantidade negativa)
+Linha inválida ignorada em estoque.csv: LINHA_INVALIDA
+[PASSOU] CT-10 (CSV linha malformada)
+Quantidade inválida para o código P01: For input string: "ABC"
+[PASSOU] CT-11 (CSV quantidade não numérica)
+Execução concluída.
