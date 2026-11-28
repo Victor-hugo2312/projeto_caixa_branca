@@ -26,18 +26,19 @@ O objetivo da atividade é identificar defeitos estruturais, lógicos e de confi
 ```text
 atividade-caixa-branca/
 ├── original/
-│   └── EstoqueArquivo.java          # Código-base legado preservado sem alterações
+│   └── EstoqueArquivo.java              # Código-base legado preservado sem alterações
 ├── revisado/
-│   └── EstoqueArquivo.java          # Código refatorado com validações e fechamento de recursos
+│   └── EstoqueArquivo.java              # Código refatorado com validações e fechamento de recursos
 ├── testes/
-│   └── ExecutarTestes.java          # Suíte automatizada de testes de caixa branca e regressão
+│   └── ExecutarTestes.java              # Suíte automatizada de testes de caixa branca e regressão
 ├── diagramas/
-│   ├── cfg-consultarQuantidade.png  # Grafo de Fluxo de Controle do método consultarQuantidade
-│   └── cfg-registrarSaida.png       # Grafo de Fluxo de Controle do método registrarSaida
+│   ├── cfg-consultarQuantidade.png      # Grafo de Fluxo de Controle do método consultarQuantidade
+│   └── cfg-registrarSaida.png           # Grafo de Fluxo de Controle do método registrarSaida
 ├── evidencias/
-│   └── execucao-testes.txt          # Saída completa da execução dos testes no terminal (UTF-8)
-├── PLANO_DE_TESTE.xlsx              # Planilha oficial com o checklist de revisão estática
-└── README.md                        # Relatório técnico completo
+│   ├── evidencia-execucao-testes.png    # Captura de tela da execução dos testes no terminal
+│   └── execucao-testes.txt              # Saída completa da execução dos testes no terminal (UTF-8)
+├── PLANO_DE_TESTE.xlsx                  # Planilha oficial com o checklist de revisão estática
+└── README.md                            # Relatório técnico completo
 ```
 
 ### 2.2. Pré-requisitos e Comandos de Execução
@@ -128,29 +129,29 @@ Os Grafos de Fluxo de Controle (CFGs) foram elaborados fielmente sobre o **códi
 
 ---
 
-## 5. Cálculo da Complexidade Ciclomática $V(G)$
+## 5. Cálculo da Complexidade Ciclomática `V(G)`
 
-A complexidade ciclomática $V(G)$ define o limite superior do número de caminhos linearmente independentes que compõem o conjunto básico de testes de um módulo. Para validar rigorosamente os resultados, o cálculo foi realizado pelos **três métodos equivalentes** da teoria de grafos aplicada a testes estruturais:
+A complexidade ciclomática `V(G)` define o limite superior do número de caminhos linearmente independentes que compõem o conjunto básico de testes de um módulo. Para validar rigorosamente os resultados, o cálculo foi realizado pelos **três métodos equivalentes** da teoria de grafos aplicada a testes estruturais:
 
-1. **Fórmula da Teoria dos Grafos:** $V(G) = E - N + 2P$ (onde $E$ = número de arestas, $N$ = número de nós e $P = 1$ componente conectado).
-2. **Contagem de Regiões Planares:** $V(G) = R$ (número de áreas fechadas delimitadas pelas arestas somado à região externa infinita).
-3. **Contagem de Nós Predicados (Decisões):** $V(G) = D + 1$ (onde $D$ = número de nós com grau de saída $\ge 2$).
+1. **Fórmula da Teoria dos Grafos:** `V(G) = E - N + 2P` (onde `E` = número de arestas, `N` = número de nós e `P = 1` componente conectado).
+2. **Contagem de Regiões Planares:** `V(G) = R` (número de áreas fechadas delimitadas pelas arestas somado à região externa infinita).
+3. **Contagem de Nós Predicados (Decisões):** `V(G) = D + 1` (onde `D` = número de nós com grau de saída ≥ 2).
 
 ### 5.1. Demonstração Passo a Passo
 
 * **Método 1 — `consultarQuantidade(String codigo)`:**
-  * Contagem de elementos: $N = 8$ nós (`1` a `8`), $E = 10$ arestas (`1->2`, `2->3`, `2->7`, `3->4`, `3->8`, `4->5`, `5->3`, `5->6`, `6->8`, `7->8`), $P = 1$.
-  * **Método 1 (Fórmula):** $V(G) = 10 - 8 + 2(1) = 2 + 2 = \mathbf{4}$.
-  * **Método 2 (Regiões):** $R_1$ (ciclo `3-4-5-3`), $R_2$ (desvio `3-4-5-6-8-3`), $R_3$ (desvio excepcional `2-3-8-7-2`) e $R_4$ (região externa) $\rightarrow \mathbf{4\text{ regiões}}$.
-  * **Método 3 (Nós de Decisão):** $D = 3$ nós predicados (`Nó 2`, `Nó 3`, `Nó 5`) $\rightarrow V(G) = 3 + 1 = \mathbf{4}$.
+  * Contagem de elementos: `N = 8` nós (`1` a `8`), `E = 10` arestas (`1->2`, `2->3`, `2->7`, `3->4`, `3->8`, `4->5`, `5->3`, `5->6`, `6->8`, `7->8`), `P = 1`.
+  * **Método 1 (Fórmula):** `V(G) = 10 - 8 + 2(1) = 2 + 2` = **4**.
+  * **Método 2 (Regiões):** `R₁` (ciclo `3-4-5-3`), `R₂` (desvio `3-4-5-6-8-3`), `R₃` (desvio excepcional `2-3-8-7-2`) e `R₄` (região externa) → **4 regiões**.
+  * **Método 3 (Nós de Decisão):** `D = 3` nós predicados (`Nó 2`, `Nó 3`, `Nó 5`) → `V(G) = 3 + 1` = **4**.
 
 * **Método 2 — `registrarSaida(String codigo, int quantidade)`:**
-  * Contagem de elementos: $N = 7$ nós (`1` a `7`), $E = 8$ arestas (`1->2`, `2->3`, `2->6`, `3->4`, `3->5`, `5->6`, `4->7`, `6->7`), $P = 1$.
-  * **Método 1 (Fórmula):** $V(G) = 8 - 7 + 2(1) = 1 + 2 = \mathbf{3}$.
-  * **Método 2 (Regiões):** $R_1$ (desvio `2-3-5-6-2`), $R_2$ (desvio `3-4-7-6-5-3`) e $R_3$ (região externa) $\rightarrow \mathbf{3\text{ regiões}}$.
-  * **Método 3 (Nós de Decisão):** $D = 2$ nós predicados (`Nó 2`, `Nó 3`) $\rightarrow V(G) = 2 + 1 = \mathbf{3}$.
+  * Contagem de elementos: `N = 7` nós (`1` a `7`), `E = 8` arestas (`1->2`, `2->3`, `2->6`, `3->4`, `3->5`, `5->6`, `4->7`, `6->7`), `P = 1`.
+  * **Método 1 (Fórmula):** `V(G) = 8 - 7 + 2(1) = 1 + 2` = **3**.
+  * **Método 2 (Regiões):** `R₁` (desvio `2-3-5-6-2`), `R₂` (desvio `3-4-7-6-5-3`) e `R₃` (região externa) → **3 regiões**.
+  * **Método 3 (Nós de Decisão):** `D = 2` nós predicados (`Nó 2`, `Nó 3`) → `V(G) = 2 + 1` = **3**.
 
-| Método Analisado | Nós ($N$) | Arestas ($E$) | Componentes ($P$) | $V(G) = E - N + 2P$ | Regiões ($R$) | Decisões ($D + 1$) |
+| Método Analisado | Nós (`N`) | Arestas (`E`) | Componentes (`P`) | `V(G) = E - N + 2P` | Regiões (`R`) | Decisões (`D + 1`) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `consultarQuantidade` | 8 | 10 | 1 | **4** | 4 | 4 |
 | `registrarSaida` | 7 | 8 | 1 | **3** | 3 | 3 |
@@ -159,9 +160,9 @@ A complexidade ciclomática $V(G)$ define o limite superior do número de caminh
 
 ## 6. Derivação dos Caminhos Básicos Independentes
 
-Com base nos valores de $V(G)$, foram derivados os conjuntos mínimos de caminhos independentes necessários para atingir **100% de cobertura de comandos e de ramos/arestas**:
+Com base nos valores de `V(G)`, foram derivados os conjuntos mínimos de caminhos independentes necessários para atingir **100% de cobertura de comandos e de ramos/arestas**:
 
-### 6.1. Conjunto Básico de `consultarQuantidade` ($V(G) = 4$)
+### 6.1. Conjunto Básico de `consultarQuantidade` (`V(G) = 4`)
 
 1. **Caminho 1 (`1 -> 2 -> 7 -> 8`) — Falha de I/O na Leitura:**
    * *Condição:* falha ao abrir ou ler `estoque.csv` (`IOException` capturada no `Nó 7`).
@@ -176,7 +177,7 @@ Com base nos valores de $V(G)$, foram derivados os conjuntos mínimos de caminho
    * *Condição:* na 1ª iteração `colunas[0].equals(codigo)` avalia como `false`, exercitando a aresta de retorno do laço `(5,3)` até localizar o item na 2ª linha ou atingir o fim do arquivo.
    * *Arestas cobertas:* `(5,3)` (completa 100% das 10 arestas do CFG).
 
-### 6.2. Conjunto Básico de `registrarSaida` ($V(G) = 3$)
+### 6.2. Conjunto Básico de `registrarSaida` (`V(G) = 3`)
 
 1. **Caminho 1 (`1 -> 2 -> 6 -> 7`) — Saldo Insuficiente (`if` falso):**
    * *Condição:* `quantidade <= disponivel` avalia como `false` no `Nó 2`, desviando diretamente para `return false` (`Nó 6`).
@@ -240,7 +241,7 @@ A classe `revisado/EstoqueArquivo.java` foi reestruturada mantendo **100% de com
 | **Tratamento de Exceções** | Blocos `catch (IOException)` vazios; ausência de tratamento para `NumberFormatException` e `ArrayIndexOutOfBoundsException`. | Log diagnóstico em `System.err`, validação prévia de `colunas.length < 2` e bloco `try/catch` dedicado para `NumberFormatException`. | Evita falhas silenciosas e impede interrupção abrupta por linhas corrompidas no CSV. |
 | **Programação Defensiva** | Aceita `codigo == null`, strings vazias e `quantidade <= 0`. | Validação antecipada (`codigo == null \|\| codigo.isBlank()` e `quantidade <= 0`) e sanitização com `.trim()`. | Impede gravação de movimentações inválidas (`"null;0"`, quantidades negativas) e falhas por espaços extras. |
 | **Manutenibilidade e Padrões** | Sem Javadoc; literais mágicos (`"estoque.csv"`, `"movimentacoes.txt"`, `";"`, `"\n"`). | Javadoc completo; constantes `private static final` e `System.lineSeparator()`. | Melhora a legibilidade, facilita auditoria e garante portabilidade entre sistemas operacionais. |
-| **Complexidade Ciclomática $V(G)$** | `consultarQuantidade`: **$V(G) = 4$**<br>`registrarSaida`: **$V(G) = 3$** | `consultarQuantidade`: **$V(G) = 8$** (9 considerando condições atômicas)<br>`registrarSaida`: **$V(G) = 4$** (6 considerando condições atômicas) | O aumento controlado de $V(G)$ decorre exclusivamente da inclusão das cláusulas de guarda defensivas e validações de integridade do CSV, elevando substancialmente a confiabilidade do código. |
+| **Complexidade Ciclomática `V(G)`** | `consultarQuantidade`: **V(G) = 4**<br>`registrarSaida`: **V(G) = 3** | `consultarQuantidade`: **V(G) = 8** (9 considerando condições atômicas)<br>`registrarSaida`: **V(G) = 4** (6 considerando condições atômicas) | O aumento controlado de `V(G)` decorre exclusivamente da inclusão das cláusulas de guarda defensivas e validações de integridade do CSV, elevando substancialmente a confiabilidade do código. |
 
 ---
 
@@ -254,7 +255,7 @@ A classe `revisado/EstoqueArquivo.java` foi reestruturada mantendo **100% de com
 
 ## 10. Conclusão e Referências
 
-A aplicação integrada da revisão estática e dos testes estruturais de caixa branca demonstrou que métricas simples de complexidade ciclomática ($V(G) = 4$ e $V(G) = 3$) não garantem ausência de defeitos críticos quando há omissão de validações de entrada, vazamento de recursos externos e silenciamento de exceções. Por meio da modelagem por Grafos de Fluxo de Controle, foi possível derivar um conjunto completo de casos de teste com 100% de cobertura de ramos e validar a eficácia da refatoração defensiva aplicada.
+A aplicação integrada da revisão estática e dos testes estruturais de caixa branca demonstrou que métricas simples de complexidade ciclomática (`V(G) = 4` e `V(G) = 3`) não garantem ausência de defeitos críticos quando há omissão de validações de entrada, vazamento de recursos externos e silenciamento de exceções. Por meio da modelagem por Grafos de Fluxo de Controle, foi possível derivar um conjunto completo de casos de teste com 100% de cobertura de ramos e validar a eficácia da refatoração defensiva aplicada.
 
 ### Referências Bibliográficas
 * MCCABE, Thomas J. *A Complexity Measure*. IEEE Transactions on Software Engineering, v. SE-2, n. 4, p. 308–320, 1976.
